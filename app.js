@@ -4,7 +4,7 @@ const $ = id => document.getElementById(id);
 const SUPABASE_URL = 'https://viavjlbwlmmxbznqxrzr.supabase.co';
 
 // WSTAW TUTAJ SWÓJ PUBLICZNY KLUCZ PUBLISHABLE Z SUPABASE
-const SUPABASE_KEY = 'WKLEJ_TUTAJ_KLUCZ_PUBLISHABLE';
+const SUPABASE_KEY = 'sb_publishable_yBv_2ACkhfIufOcwdaD7TQ_wiwEPIqK';
 
 const FUNCTION_URL =
   SUPABASE_URL + '/functions/v1/clever-processor';

@@ -12,65 +12,129 @@
 </head>
 <body>
 <header>
-  <div class="brand"><div class="logo">🚴</div><div><b>CYCLING COACH AI</b><small>Twój trener kolarski</small></div></div>
-  <span class="tag">MVP</span>
+  <div class="brand">
+    <div class="logo">🚴</div>
+    <div><b>CYCLING COACH AI</b><small>Twój trener kolarski</small></div>
+  </div>
+  <span class="tag">AI COACH</span>
 </header>
+
 <main>
-  <section class="hero">
-    <p class="eyebrow">TWÓJ PROFIL</p>
-    <h1>Trenuj mądrze.<br><em>Jedź mocniej.</em></h1>
-    <p>Plan, regeneracja i żywienie w jednym miejscu.</p>
-  </section>
-  <section class="metrics">
-    <article><small>FTP</small><strong>320 <i>W</i></strong><span>3,44 W/kg</span></article>
-    <article><small>MASA DZISIAJ</small><strong id="weightMetric">93,0 <i>kg</i></strong><span>Cel: 88 kg</span></article>
-    <article><small>DO CELU</small><strong id="remaining">5,0 <i>kg</i></strong><span>Etap 1 redukcji</span></article>
-  </section>
-  <section class="panel">
-    <div class="section-head"><div><p class="eyebrow">DZISIAJ</p><h2>Żywienie</h2></div><span class="date" id="today"></span></div>
-    <div class="calories"><strong id="kcal">0</strong><span> / 2600 kcal</span></div>
-    <div class="bar"><span id="calBar"></span></div>
-    <div class="macros">
-      <div><span>Białko</span><b id="protein">0 / 180 g</b></div>
-      <div><span>Węglowodany</span><b id="carbs">0 / 290 g</b></div>
-      <div><span>Tłuszcze</span><b id="fat">0 / 80 g</b></div>
-    </div>
-    <button class="primary" onclick="showFoodForm()">＋ Dodaj posiłek</button>
-    <form id="foodForm" class="entry hidden">
-      <label>Nazwa posiłku<input id="foodName" placeholder="np. owsianka" required></label>
-      <div class="three"><label>kcal<input id="foodKcal" type="number" min="0" required></label><label>Białko g<input id="foodP" type="number" min="0" required></label><label>Węgle g<input id="foodC" type="number" min="0" required></label></div>
-      <label>Tłuszcze g<input id="foodF" type="number" min="0" required></label>
-      <button class="primary" type="submit">Zapisz posiłek</button>
+  <section class="panel" id="authPanel">
+    <p class="eyebrow">TWOJE KONTO</p>
+    <h2>Logowanie</h2>
+    <p class="note">Zaloguj się do swojego konta, aby korzystać z analizy AI.</p>
+    <form id="loginForm" class="entry">
+      <label>E-mail
+        <input id="loginEmail" type="email" autocomplete="username" required placeholder="Twój e-mail">
+      </label>
+      <label>Hasło
+        <input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Hasło do konta">
+      </label>
+      <button class="primary" type="submit">Zaloguj się</button>
     </form>
-    <div id="foodList" class="food-list"></div>
+    <p id="authMessage" class="note" aria-live="polite"></p>
+    <button id="logoutButton" class="primary hidden" type="button">Wyloguj</button>
   </section>
-  <section class="panel">
-    <div class="section-head"><div><p class="eyebrow">PLAN TYGODNIA</p><h2>Trening</h2></div><span class="tag">MTB / GRAVEL</span></div>
-    <div class="training"><span>PON</span><b>Odpoczynek</b><small>Regeneracja</small></div>
-    <div class="training"><span>WT</span><b>Z2 / pobudzenie</b><small>Spokojna jazda</small></div>
-    <div class="training featured"><span>ŚR</span><b>Wyścig MyWhoosh</b><small>Główny akcent tygodnia</small></div>
-    <div class="training"><span>CZW</span><b>Regeneracja</b><small>Lekko lub wolne</small></div>
-    <div class="training featured"><span>PT</span><b>VO₂max / siła</b><small>Jeśli jesteś zregenerowany</small></div>
-    <div class="training"><span>SOB</span><b>Długa jazda MTB</b><small>Wytrzymałość</small></div>
-    <div class="training"><span>NIEDZ</span><b>Baza tlenowa</b><small>Z2</small></div>
-    <p class="note">Plan jest punktem wyjścia. Nie nadrabiaj opuszczonych jednostek za wszelką cenę.</p>
-  </section>
-  <section class="panel">
-    <p class="eyebrow">POMIAR</p><h2>Poranna masa ciała</h2>
-    <form id="weightForm" class="entry">
-      <label>Dzisiejsza masa (kg)<input id="weightInput" type="number" step="0.1" min="30" max="250" value="93" required></label>
-      <button class="primary" type="submit">Zapisz pomiar</button>
-    </form>
-    <div id="weightHistory" class="history"></div>
-  </section>
-  <section class="panel">
-    <p class="eyebrow">KOLEJNY ETAP</p><h2>Integracje i AI</h2>
-    <div class="integration"><span>Garmin Connect</span><span class="status">Do podłączenia</span></div>
-    <div class="integration"><span>Strava</span><span class="status">Do podłączenia</span></div>
-    <div class="integration"><span>Analiza zdjęć posiłków</span><span class="status">Do wdrożenia</span></div>
-    <p class="note">Ta wersja zapisuje dane lokalnie w przeglądarce telefonu. Integracje wymagają bezpiecznego logowania i zaplecza serwerowego.</p>
-  </section>
-  <footer>CYCLING COACH AI · Wersja demonstracyjna MVP</footer>
+
+  <div id="appContent" class="hidden">
+    <section class="hero">
+      <p class="eyebrow">TWÓJ PROFIL</p>
+      <h1>Trenuj mądrze.<br><em>Jedź mocniej.</em></h1>
+      <p>Plan, regeneracja i żywienie w jednym miejscu.</p>
+    </section>
+
+    <section class="metrics">
+      <article><small>FTP</small><strong>320 <i>W</i></strong><span>3,44 W/kg</span></article>
+      <article><small>MASA DZISIAJ</small><strong id="weightMetric">93,0 <i>kg</i></strong><span>Cel: 88 kg</span></article>
+      <article><small>DO CELU</small><strong id="remaining">5,0 <i>kg</i></strong><span>Etap 1 redukcji</span></article>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <div><p class="eyebrow">DZISIAJ</p><h2>Żywienie</h2></div>
+        <span class="date" id="today"></span>
+      </div>
+      <div class="calories"><strong id="kcal">0</strong><span> / 2600 kcal</span></div>
+      <div class="bar"><span id="calBar"></span></div>
+      <div class="macros">
+        <div><span>Białko</span><b id="protein">0 / 180 g</b></div>
+        <div><span>Węglowodany</span><b id="carbs">0 / 290 g</b></div>
+        <div><span>Tłuszcze</span><b id="fat">0 / 80 g</b></div>
+      </div>
+      <button class="primary" onclick="showFoodForm()">＋ Dodaj posiłek ręcznie</button>
+      <form id="foodForm" class="entry hidden">
+        <label>Nazwa posiłku<input id="foodName" placeholder="np. owsianka" required></label>
+        <div class="three">
+          <label>kcal<input id="foodKcal" type="number" min="0" required></label>
+          <label>Białko g<input id="foodP" type="number" min="0" required></label>
+          <label>Węgle g<input id="foodC" type="number" min="0" required></label>
+        </div>
+        <label>Tłuszcze g<input id="foodF" type="number" min="0" required></label>
+        <button class="primary" type="submit">Zapisz posiłek</button>
+      </form>
+      <div id="foodList" class="food-list"></div>
+    </section>
+
+    <section class="panel">
+      <p class="eyebrow">ANALIZA AI</p>
+      <h2>Zdjęcie posiłku</h2>
+      <p class="note">Zrób zdjęcie jedzenia. AI oszacuje kalorie i makroskładniki. Wynik sprawdzisz przed zapisaniem.</p>
+      <label>Wybierz lub zrób zdjęcie
+        <input id="mealPhoto" type="file" accept="image/jpeg,image/png,image/webp" capture="environment">
+      </label>
+      <div id="photoPreview"></div>
+      <button class="primary" id="analyzeButton" type="button">Przeanalizuj zdjęcie</button>
+      <p id="analysisMessage" class="note" aria-live="polite"></p>
+      <div id="analysisResult" class="hidden">
+        <h3 id="analysisName"></h3>
+        <div id="analysisItems"></div>
+        <p id="analysisTotals"></p>
+        <p id="analysisNotes" class="note"></p>
+        <button class="primary" id="saveAnalysisButton" type="button">Dodaj posiłek do dziennika</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <div><p class="eyebrow">PLAN TYGODNIA</p><h2>Trening</h2></div>
+        <span class="tag">MTB / GRAVEL</span>
+      </div>
+      <div class="training"><span>PON</span><b>Odpoczynek</b><small>Regeneracja</small></div>
+      <div class="training"><span>WT</span><b>Z2 / pobudzenie</b><small>Spokojna jazda</small></div>
+      <div class="training featured"><span>ŚR</span><b>Wyścig MyWhoosh</b><small>Główny akcent tygodnia</small></div>
+      <div class="training"><span>CZW</span><b>Regeneracja</b><small>Lekko lub wolne</small></div>
+      <div class="training featured"><span>PT</span><b>VO₂max / siła</b><small>Jeśli jesteś zregenerowany</small></div>
+      <div class="training"><span>SOB</span><b>Długa jazda MTB</b><small>Wytrzymałość</small></div>
+      <div class="training"><span>NIEDZ</span><b>Baza tlenowa</b><small>Z2</small></div>
+      <p class="note">Plan jest punktem wyjścia. Nie nadrabiaj opuszczonych jednostek za wszelką cenę.</p>
+    </section>
+
+    <section class="panel">
+      <p class="eyebrow">POMIAR</p>
+      <h2>Poranna masa ciała</h2>
+      <form id="weightForm" class="entry">
+        <label>Dzisiejsza masa (kg)
+          <input id="weightInput" type="number" step="0.1" min="30" max="250" value="93" required>
+        </label>
+        <button class="primary" type="submit">Zapisz pomiar</button>
+      </form>
+      <div id="weightHistory" class="history"></div>
+    </section>
+
+    <section class="panel">
+      <p class="eyebrow">KOLEJNY ETAP</p>
+      <h2>Integracje</h2>
+      <div class="integration"><span>Garmin Connect</span><span class="status">Do podłączenia</span></div>
+      <div class="integration"><span>Strava</span><span class="status">Do podłączenia</span></div>
+      <p class="note">Dane dziennika nadal są zapisywane lokalnie w przeglądarce telefonu.</p>
+    </section>
+  </div>
+
+  <footer>CYCLING COACH AI · Twój trener kolarski</footer>
 </main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="app.js"></script>
-</body></html>
+</body>
+</html>

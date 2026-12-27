@@ -1,0 +1,9 @@
+{
+  "name": "CYCLING COACH AI",
+  "short_name": "Cycling Coach",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b1712",
+  "theme_color": "#10251d",
+  "icons": []
+}
